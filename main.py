@@ -1,9 +1,7 @@
-import math
 import re
 from pathlib import Path
 
 from analytics import aggregate_profiles, filter_by_sensitivity, transform_profile_rows, transformed_commands
-from io_profiles import export_csv, export_json, import_csv, import_json
 from db import (
     DatabaseUnavailable,
     add_extra_command_db,
@@ -21,23 +19,23 @@ KEY_RE = re.compile(r"^[A-Za-z0-9_]{1,24}$")
 COMMAND_RE = re.compile(r'^[A-Za-z0-9_+\-./ *"=;,]+$')
 
 
-def validate_profile_name(name: str) -> bool:
+def validate_profile_name(name):
     return bool(name and PROFILE_RE.fullmatch(name))
 
 
-def validate_sensitivity(value: object) -> bool:
+def validate_sensitivity(value):
     try:
         number = float(str(value).strip().replace(",", "."))
-        return math.isfinite(number) and 0.1 <= number <= 10.0
+        return 0.1 <= number <= 10.0
     except (ValueError, TypeError):
         return False
 
 
-def validate_key(key: str) -> bool:
+def validate_key(key):
     return bool(key and KEY_RE.fullmatch(key))
 
 
-def validate_command(cmd: str) -> tuple[bool, str]:
+def validate_command(cmd):
     cleaned = cmd.strip()
     if not cleaned:
         return False, "Команда пустая."
@@ -50,11 +48,11 @@ def validate_command(cmd: str) -> tuple[bool, str]:
     return True, "OK"
 
 
-def escape_cfg(value: str) -> str:
+def escape_cfg(value):
     return value.replace("\\", "\\\\").replace('"', '\\"')
 
 
-def build_cfg(name: str, profile: dict) -> str:
+def build_cfg(name, profile):
     sensitivity = float(profile.get("sensitivity", 2.0))
     binds = profile.get("binds", {})
     extras = profile.get("extras", [])
@@ -62,12 +60,16 @@ def build_cfg(name: str, profile: dict) -> str:
     for key in sorted(binds):
         lines.append(f'bind "{escape_cfg(key)}" "{escape_cfg(binds[key])}"')
     if extras:
-        lines.extend(["", "// Extra commands", *extras])
-    lines.extend(["", "host_writeconfig"])
+        lines.append("")
+        lines.append("// Extra commands")
+        for command in extras:
+            lines.append(command)
+    lines.append("")
+    lines.append("host_writeconfig")
     return "\n".join(lines) + "\n"
 
 
-def validate_cfg_text(cfg_text: str) -> list[str]:
+def validate_cfg_text(cfg_text):
     errors = []
     lines = cfg_text.splitlines()
     if not lines:
@@ -100,45 +102,47 @@ def validate_cfg_text(cfg_text: str) -> list[str]:
     return errors
 
 
-def search_profiles(profiles: dict, query: str) -> list[tuple[str, dict, list[str]]]:
-    needle = query.strip().casefold()
+def search_profiles(profiles, query):
+    needle = query.strip().lower()
     if not needle:
         return []
 
     found = []
     for name, profile in profiles.items():
         matches = []
-        if needle in name.casefold():
+        if needle in name.lower():
             matches.append(f"Профиль: {name}")
         for key, command in profile.get("binds", {}).items():
-            if needle in key.casefold() or needle in command.casefold():
+            if needle in key.lower() or needle in command.lower():
                 matches.append(f'Бинд: {key} → {command}')
         for command in profile.get("extras", []):
-            if needle in command.casefold():
+            if needle in command.lower():
                 matches.append(f"Команда: {command}")
         if matches:
             found.append((name, profile, matches))
-    return sorted(found, key=lambda item: item[0].casefold())
+    return sorted(found, key=lambda item: item[0].lower())
 
 
-def sorted_profiles(profiles: dict, sort_by: str) -> list[tuple[str, dict]]:
+def sorted_profiles(profiles, sort_by):
     if sort_by == "sensitivity":
-        return sorted(profiles.items(), key=lambda item: (float(item[1].get("sensitivity", 2.0)), item[0].casefold()))
+        return sorted(profiles.items(), key=lambda item: (float(item[1]["sensitivity"]), item[0].lower()))
     if sort_by == "binds":
-        return sorted(profiles.items(), key=lambda item: (len(item[1].get("binds", {})), item[0].casefold()))
-    return sorted(profiles.items(), key=lambda item: item[0].casefold())
+        return sorted(profiles.items(), key=lambda item: (len(item[1]["binds"]), item[0].lower()))
+    return sorted(profiles.items(), key=lambda item: item[0].lower())
 
-def run_cli() -> None:
+def run_cli():
     init_db()
     profiles = load_profiles_db()
-    active = next(iter(profiles), None)
+    active = None
+    if profiles:
+        active = sorted(profiles.keys())[0]
     first_iteration = True
     menu = (
         "1. Создать/выбрать профиль", "2. Список профилей", "3. Добавить бинд", "4. Добавить доп. команду",
         "5. Задать sensitivity", "6. Просмотреть .cfg", "7. Валидатор .cfg", "8. Сохранить .cfg",
         "9. Поиск", "10. Сортировка профилей", "11. Бинды активного профиля по клавише",
         "12. Фильтр по sensitivity", "13. Сводная статистика (reduce)", "14. Преобразованный список (map)",
-        "15. Экспорт профилей JSON/CSV", "16. Импорт профилей JSON/CSV", "0. Выход",
+        "0. Выход",
     )
     while True:
         if not first_iteration:
@@ -209,7 +213,7 @@ def run_cli() -> None:
             elif not profiles[active].get("binds"):
                 print("В активном профиле пока нет биндов.")
             else:
-                for key, command in sorted(profiles[active]["binds"].items(), key=lambda item: item[0].casefold()):
+                for key, command in sorted(profiles[active]["binds"].items(), key=lambda item: item[0].lower()):
                     print(f"  {key} → {command}")
             continue
         if choice == "12":
@@ -252,49 +256,6 @@ def run_cli() -> None:
                 print("\nПреобразованный список команд:")
                 for profile_name, kind, command in commands:
                     print(f"  {profile_name} | {kind} | {command}")
-            continue
-        if choice == "15":
-            fmt = input("Формат: 1 — JSON, 2 — CSV: ").strip()
-            EXPORTS_DIR.mkdir(exist_ok=True)
-            if fmt == "1":
-                path = EXPORTS_DIR / "profiles.json"
-                export_json(profiles, path)
-            elif fmt == "2":
-                path = EXPORTS_DIR / "profiles.csv"
-                export_csv(profiles, path)
-            else:
-                print("Неизвестный формат.")
-                continue
-            print(f"Экспортировано: {path}")
-            continue
-
-        if choice == "16":
-            path = Path(input("Путь к JSON или CSV файлу: ").strip()).expanduser()
-            if path.suffix.lower() == ".json":
-                loaded, errors = import_json(path)
-            elif path.suffix.lower() == ".csv":
-                loaded, errors = import_csv(path)
-            else:
-                print("Выбери файл с расширением .json или .csv.")
-                continue
-
-            for error in errors:
-                print(f"Ошибка: {error}")
-
-            imported_count = 0
-            for name, profile in loaded.items():
-                if not create_profile_db(name, profile["sensitivity"]):
-                    print(f"Профиль {name} уже существует — пропущен.")
-                    continue
-
-                for key, command in profile["binds"].items():
-                    upsert_bind_db(name, key, command)
-                for command in profile["extras"]:
-                    add_extra_command_db(name, command)
-                imported_count += 1
-
-            profiles = load_profiles_db()
-            print(f"Импортировано профилей: {imported_count}")
             continue
         if choice not in {"3", "4", "5", "6", "7", "8"}:
             print("Неверный пункт.")
@@ -346,8 +307,11 @@ def run_cli() -> None:
                     print("Валидация пройдена: ошибок нет.")
             else:
                 if errors:
-                    print("\n".join(["Валидатор нашёл замечания:", *(f"  - {error}" for error in errors)]))
-                    if input("Всё равно сохранить? (д/н): ").strip().lower() not in {"д", "да", "y", "yes"}:
+                    print("Валидатор нашёл замечания:")
+                    for error in errors:
+                        print(f"  - {error}")
+                    answer = input("Всё равно сохранить? (д/н): ").strip().lower()
+                    if answer not in ("д", "да", "y", "yes"):
                         continue
                 EXPORTS_DIR.mkdir(exist_ok=True)
                 destination = EXPORTS_DIR / f"{active}.cfg"
@@ -355,10 +319,10 @@ def run_cli() -> None:
                 print(f"Сохранено: {destination}")
 
 
-def main() -> None:
+def main():
     try:
         run_cli()
     except DatabaseUnavailable as exc:
-        raise SystemExit(f"Ошибка PostgreSQL: {exc}") from exc
+        raise SystemExit(f"Ошибка PostgreSQL: {exc}")
 
 main()
