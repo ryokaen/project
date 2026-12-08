@@ -11,6 +11,7 @@ from db import (
     update_sensitivity_db,
     upsert_bind_db,
 )
+from io_profiles import export_csv, export_json
 
 ROOT = Path(__file__).resolve().parent
 EXPORTS_DIR = ROOT / "exports"
@@ -142,6 +143,7 @@ def run_cli():
         "5. Задать sensitivity", "6. Просмотреть .cfg", "7. Валидатор .cfg", "8. Сохранить .cfg",
         "9. Поиск", "10. Сортировка профилей", "11. Бинды активного профиля по клавише",
         "12. Фильтр по sensitivity", "13. Сводная статистика (reduce)", "14. Преобразованный список (map)",
+        "15. Экспорт профилей в JSON", "16. Экспорт профилей в CSV",
         "0. Выход",
     )
     while True:
@@ -256,6 +258,23 @@ def run_cli():
                 print("\nПреобразованный список команд:")
                 for profile_name, kind, command in commands:
                     print(f"  {profile_name} | {kind} | {command}")
+            continue
+        if choice in {"15", "16"}:
+            if not profiles:
+                print("Профилей пока нет.")
+                continue
+
+            try:
+                EXPORTS_DIR.mkdir(exist_ok=True)
+                if choice == "15":
+                    file_path = EXPORTS_DIR / "profiles.json"
+                    export_json(profiles, file_path)
+                else:
+                    file_path = EXPORTS_DIR / "profiles.csv"
+                    export_csv(profiles, file_path)
+                print(f"Профили сохранены в файл: {file_path}")
+            except OSError as error:
+                print(f"Не удалось сохранить файл: {error}")
             continue
         if choice not in {"3", "4", "5", "6", "7", "8"}:
             print("Неверный пункт.")
