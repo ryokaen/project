@@ -1,10 +1,7 @@
-"""Поиск и подсчёт данных профилей."""
-
 from functools import reduce
 
 
 def filter_by_sensitivity(profiles, minimum, maximum):
-    """Оставить профили, у которых sensitivity входит в диапазон."""
     matching_profiles = filter(
         lambda item: minimum <= float(item[1]["sensitivity"]) <= maximum,
         profiles.items(),
@@ -13,7 +10,6 @@ def filter_by_sensitivity(profiles, minimum, maximum):
 
 
 def transform_profile_rows(profiles):
-    """Собрать короткую сводку по каждому профилю."""
     rows = map(
         lambda item: {
             "name": item[0],
@@ -28,10 +24,8 @@ def transform_profile_rows(profiles):
 
 
 def aggregate_profiles(profiles):
-    """Посчитать профили, бинды, дополнительные команды и среднюю sensitivity."""
     profile_count = len(profiles)
 
-    # reduce берёт очередной профиль и прибавляет число его биндов к total.
     bind_count = reduce(
         lambda total, profile: total + len(profile["binds"]),
         profiles.values(),
@@ -64,7 +58,6 @@ def aggregate_profiles(profiles):
 
 
 def transformed_commands(profiles):
-    """Собрать бинды и дополнительные команды в один список."""
     commands = []
     for profile_name, profile in profiles.items():
         for key, command in profile["binds"].items():
