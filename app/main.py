@@ -11,7 +11,7 @@ from .db import (
     update_sensitivity_db,
     upsert_bind_db,
 )
-from .io_profiles import export_csv, export_json
+from .io_profiles import export_csv, export_json, import_csv, import_json
 
 ROOT = Path(__file__).resolve().parent.parent
 EXPORTS_DIR = ROOT / "exports"
@@ -144,6 +144,7 @@ def run_cli():
         "9. Поиск", "10. Сортировка профилей", "11. Бинды активного профиля по клавише",
         "12. Фильтр по sensitivity", "13. Сводная статистика (reduce)", "14. Преобразованный список (map)",
         "15. Экспорт профилей в JSON", "16. Экспорт профилей в CSV",
+        "17. Импорт профилей из JSON", "18. Импорт профилей из CSV",
         "0. Выход",
     )
     while True:
@@ -275,6 +276,36 @@ def run_cli():
                 print(f"Профили сохранены в файл: {file_path}")
             except OSError as error:
                 print(f"Не удалось сохранить файл: {error}")
+            continue
+        if choice in {"17", "18"}:
+            file_name = input("Путь к JSON или CSV файлу: ").strip()
+            if not file_name:
+                print("Путь к файлу не указан.")
+                continue
+
+            file_path = Path(file_name).expanduser()
+            if choice == "17":
+                imported_profiles, errors = import_json(file_path)
+            else:
+                imported_profiles, errors = import_csv(file_path)
+
+            added = 0
+            for name, profile in imported_profiles.items():
+                saved = create_profile_db(
+                    name,
+                    profile["sensitivity"],
+                    profile["binds"],
+                    profile["extras"],
+                )
+                if saved:
+                    added += 1
+                else:
+                    errors.append(f"Профиль {name} уже есть, поэтому он пропущен.")
+
+            profiles = load_profiles_db()
+            print(f"Добавлено профилей: {added}")
+            for error in errors:
+                print(f"  - {error}")
             continue
         if choice not in {"3", "4", "5", "6", "7", "8"}:
             print("Неверный пункт.")
