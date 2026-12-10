@@ -2,6 +2,8 @@ import csv
 import json
 
 ALLOWED_NAME_CHARS = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_-"
+ALLOWED_KEY_CHARS = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_"
+ALLOWED_COMMAND_CHARS = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_+-./ *"=;,'
 
 
 def export_json(profiles, file_path):
@@ -23,6 +25,22 @@ def export_csv(profiles, file_path):
                 "binds": json.dumps(profile["binds"], ensure_ascii=False),
                 "extras": json.dumps(profile["extras"], ensure_ascii=False),
             })
+
+
+def check_command(command):
+    if not isinstance(command, str) or not command.strip():
+        return "команда пустая"
+    if "\n" in command or "\r" in command:
+        return "команда должна быть в одной строке"
+
+    for symbol in command.strip():
+        if symbol not in ALLOWED_COMMAND_CHARS:
+            return "в команде есть недопустимый символ"
+
+    if command.count('"') % 2 != 0:
+        return "в команде неверно расставлены кавычки"
+
+    return None
 
 
 def check_profile(name, profile):
@@ -53,14 +71,20 @@ def check_profile(name, profile):
         return None, "extras должны быть списком"
 
     for key, command in binds.items():
-        if not isinstance(key, str) or len(key) > 24:
+        if not isinstance(key, str) or len(key) < 1 or len(key) > 24:
             return None, "в бинде неверное имя клавиши"
-        if not isinstance(command, str):
-            return None, "команда бинда должна быть текстом"
+        for letter in key:
+            if letter not in ALLOWED_KEY_CHARS:
+                return None, "в имени клавиши есть недопустимый символ"
+
+        error = check_command(command)
+        if error:
+            return None, f"команда бинда: {error}"
 
     for command in extras:
-        if not isinstance(command, str):
-            return None, "дополнительная команда должна быть текстом"
+        error = check_command(command)
+        if error:
+            return None, f"дополнительная команда: {error}"
 
     return {
         "sensitivity": sensitivity,
