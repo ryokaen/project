@@ -1,35 +1,136 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="920" viewBox="0 0 1600 920">
-<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#475569"/></marker></defs>
-<rect width="1600" height="920" fill="#f8fafc"/>
-<style>text{font-family:Arial,sans-serif;fill:#172033}.title{font-size:30px;font-weight:bold}.lane{font-size:21px;font-weight:bold;fill:#334155}.task{fill:#fff;stroke:#2563eb;stroke-width:2.5}.data{fill:#ecfdf5;stroke:#16834a;stroke-width:2.5}.gateway{fill:#fff7d6;stroke:#c28a00;stroke-width:2.5}.event{fill:#dcfce7;stroke:#16834a;stroke-width:3}.label{font-size:17px;text-anchor:middle}.small{font-size:15px;fill:#475569}.flow{fill:none;stroke:#475569;stroke-width:2.5;marker-end:url(#arrow)}</style>
-<text x="800" y="48" class="title" text-anchor="middle">BPMN · Создание и проверка CS2 CFG</text>
-<!-- lanes -->
-<rect x="35" y="75" width="1530" height="190" rx="12" fill="#eef2ff" stroke="#94a3b8"/><rect x="35" y="280" width="1530" height="265" rx="12" fill="#f1f5f9" stroke="#94a3b8"/><rect x="35" y="560" width="1530" height="320" rx="12" fill="#eff6ff" stroke="#94a3b8"/>
-<text x="58" y="110" class="lane">Пользователь</text><text x="58" y="315" class="lane">Приложение</text><text x="58" y="595" class="lane">Проверка и сохранение CFG</text>
-<!-- first lane -->
-<circle cx="115" cy="180" r="30" class="event"/><text x="115" y="230" class="small" text-anchor="middle">Старт</text>
-<rect x="190" y="140" width="220" height="80" rx="14" class="task"/><text x="300" y="172" class="label"><tspan x="300">Создать или</tspan><tspan x="300" dy="23">выбрать профиль</tspan></text>
-<rect x="485" y="140" width="210" height="80" rx="14" class="data"/><text x="590" y="172" class="label"><tspan x="590">Загрузить профиль</tspan><tspan x="590" dy="23">из PostgreSQL</tspan></text>
-<polygon points="805,140 850,180 805,220 760,180" class="gateway"/><text x="805" y="250" class="small" text-anchor="middle">Действие</text>
-<path d="M145 180 H190 M410 180 H485 M695 180 H760" class="flow"/>
-<!-- edit path -->
-<rect x="900" y="305" width="210" height="76" rx="14" class="task"/><text x="1005" y="335" class="label"><tspan x="1005">Ввести бинд</tspan><tspan x="1005" dy="23">или команду</tspan></text>
-<rect x="1185" y="305" width="210" height="76" rx="14" class="task"/><text x="1290" y="335" class="label"><tspan x="1290">Проверить формат</tspan><tspan x="1290" dy="23">данных</tspan></text>
-<polygon points="1050,430 1095,470 1050,510 1005,470" class="gateway"/><text x="1050" y="530" class="small" text-anchor="middle">Корректно?</text>
-<rect x="1190" y="430" width="220" height="76" rx="14" class="data"/><text x="1300" y="460" class="label"><tspan x="1300">Сохранить профиль</tspan><tspan x="1300" dy="23">в PostgreSQL</tspan></text>
-<rect x="780" y="430" width="190" height="76" rx="14" class="task"/><text x="875" y="460" class="label"><tspan x="875">Показать</tspan><tspan x="875" dy="23">ошибку</tspan></text>
-<path d="M850 180 H870 V343 H900 M1110 343 H1185 M1290 381 V405 H1050 V430 M1095 470 H1190 M1005 470 H970" class="flow"/>
-<text x="1118" y="458" class="small">Да</text><text x="982" y="458" class="small">Нет</text>
-<path d="M1300 430 V395 H1450 V180 H850 M780 468 H735 V180 H850" class="flow"/>
-<!-- cfg path -->
-<rect x="190" y="650" width="210" height="78" rx="14" class="task"/><text x="295" y="680" class="label"><tspan x="295">Сформировать</tspan><tspan x="295" dy="23">текст .cfg</tspan></text>
-<rect x="475" y="650" width="220" height="78" rx="14" class="task"/><text x="585" y="680" class="label"><tspan x="585">Проверить команды</tspan><tspan x="585" dy="23">и обязательные строки</tspan></text>
-<polygon points="810,650 855,689 810,728 765,689" class="gateway"/><text x="810" y="755" class="small" text-anchor="middle">Ошибок нет?</text>
-<rect x="920" y="610" width="210" height="76" rx="14" class="task"/><text x="1025" y="640" class="label"><tspan x="1025">Показать замечания</tspan><tspan x="1025" dy="23">и спросить о сохранении</tspan></text>
-<polygon points="1190,615 1235,653 1190,691 1145,653" class="gateway"/><text x="1190" y="716" class="small" text-anchor="middle">Продолжить?</text>
-<rect x="1330" y="650" width="190" height="78" rx="14" class="data"/><text x="1425" y="680" class="label"><tspan x="1425">Записать .cfg</tspan><tspan x="1425" dy="23">в exports/</tspan></text>
-<circle cx="1540" cy="689" r="22" fill="#fff" stroke="#16834a" stroke-width="5"/><circle cx="1540" cy="689" r="17" fill="none" stroke="#16834a" stroke-width="2"/><text x="1540" y="740" class="small" text-anchor="middle">Готово</text>
-<path d="M805 220 V580 H295 V650 M400 689 H475 M695 689 H765 M855 689 H1330 M855 689 H890 V648 H920 M1130 648 H1145 M1235 653 H1330 M1520 689 H1518" class="flow"/>
-<text x="875" y="676" class="small">Нет</text><text x="1265" y="675" class="small">Да</text>
-<path d="M1145 653 H1080 V820 H850 V220" class="flow"/><text x="1100" y="808" class="small">Нет — вернуться в меню</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="1260" viewBox="0 0 2000 1260" role="img" aria-labelledby="title description">
+  <title id="title">BPMN: работа с CS2 Config Manager</title>
+  <desc id="description">Процесс запуска приложения, выбора действия, работы с профилями, аналитикой, CFG и JSON/CSV, а также возврата в меню или завершения программы.</desc>
+  <defs>
+    <marker id="sequence-arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M 0 0 L 12 6 L 0 12 z" fill="#334155"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: Arial, sans-serif; fill: #172033; }
+    .title { font-size: 30px; font-weight: bold; }
+    .pool-title { font-size: 18px; font-weight: bold; }
+    .lane-name { font-size: 18px; font-weight: bold; }
+    .label { font-size: 17px; text-anchor: middle; }
+    .small { font-size: 14px; fill: #475569; }
+    .pool { fill: #ffffff; stroke: #334155; stroke-width: 2; }
+    .lane-user { fill: #f8fafc; stroke: #94a3b8; stroke-width: 1.5; }
+    .lane-app { fill: #f1f5f9; stroke: #94a3b8; stroke-width: 1.5; }
+    .lane-header { fill: #e2e8f0; stroke: #94a3b8; stroke-width: 1.5; }
+    .task { fill: #ffffff; stroke: #2563eb; stroke-width: 2; }
+    .subprocess { fill: #ffffff; stroke: #2563eb; stroke-width: 2; }
+    .event { fill: #ffffff; stroke: #16834a; stroke-width: 3; }
+    .end-event { fill: #ffffff; stroke: #16834a; stroke-width: 5; }
+    .gateway { fill: #fff7d6; stroke: #b77900; stroke-width: 2; }
+    .sequence { fill: none; stroke: #334155; stroke-width: 2; marker-end: url(#sequence-arrow); }
+    .legend { font-size: 15px; fill: #334155; }
+  </style>
+
+  <rect width="2000" height="1260" fill="#ffffff"/>
+  <text x="1000" y="48" class="title" text-anchor="middle">BPMN · Работа с CS2 Config Manager</text>
+
+  <!-- Один пул — один процесс; дорожки показывают, кто выполняет работу. -->
+  <rect x="40" y="80" width="1920" height="1040" class="pool"/>
+  <rect x="40" y="80" width="1920" height="190" class="lane-user"/>
+  <rect x="40" y="270" width="1920" height="850" class="lane-app"/>
+  <rect x="40" y="80" width="190" height="190" class="lane-header"/>
+  <rect x="40" y="270" width="190" height="850" class="lane-header"/>
+  <text x="135" y="178" class="lane-name" text-anchor="middle">Пользователь</text>
+  <text x="135" y="690" class="lane-name" text-anchor="middle">Приложение</text>
+  <text x="250" y="108" class="pool-title">Процесс работы с профилями и конфигурациями</text>
+
+  <!-- Потоки процесса рисуются до задач, чтобы стрелки не закрывали подписи. -->
+  <path d="M 299 640 H 330" class="sequence"/>
+  <path d="M 570 640 H 640" class="sequence"/>
+  <path d="M 830 640 H 850 V 240 H 1015 V 200" class="sequence"/>
+  <path d="M 1130 160 H 1160 V 640 H 1190" class="sequence"/>
+
+  <!-- Выбор действия: каждый выход шлюза ведёт в свой подпроцесс. -->
+  <path d="M 1230 600 V 390 H 1410" class="sequence"/>
+  <path d="M 1270 640 H 1340 V 535 H 1410" class="sequence"/>
+  <path d="M 1250 660 H 1350 V 680 H 1410" class="sequence"/>
+  <path d="M 1230 680 V 825 H 1410" class="sequence"/>
+  <path d="M 1210 660 H 1175 V 882" class="sequence"/>
+
+  <!-- Завершённые действия объединяются и возвращают пользователя к меню. -->
+  <path d="M 1670 390 H 1715 V 590 H 1760" class="sequence"/>
+  <path d="M 1670 535 H 1700 V 640 H 1710" class="sequence"/>
+  <path d="M 1670 680 H 1705 V 670 H 1735" class="sequence"/>
+  <path d="M 1670 825 H 1690 V 690 H 1760" class="sequence"/>
+  <path d="M 1810 640 H 1870 V 970 H 735 V 680" class="sequence"/>
+
+  <!-- Старт, обычные задачи и действие пользователя. -->
+  <circle cx="275" cy="640" r="24" class="event"/>
+  <text x="275" y="690" class="small" text-anchor="middle">Старт</text>
+
+  <rect x="330" y="600" width="240" height="80" rx="12" class="task"/>
+  <text x="450" y="632" class="label"><tspan x="450">Подключиться к БД</tspan><tspan x="450" dy="23">и загрузить профили</tspan></text>
+
+  <rect x="640" y="600" width="190" height="80" rx="12" class="task"/>
+  <text x="735" y="646" class="label">Показать меню</text>
+
+  <rect x="900" y="120" width="230" height="80" rx="12" class="task"/>
+  <!-- Значок человека показывает пользовательскую задачу BPMN. -->
+  <circle cx="925" cy="145" r="7" fill="none" stroke="#2563eb" stroke-width="2"/>
+  <path d="M 913 168 Q 925 151 937 168 M 925 152 V 174" fill="none" stroke="#2563eb" stroke-width="2"/>
+  <text x="1025" y="165" class="label">Выбрать действие</text>
+
+  <!-- Исключающий шлюз с крестом: выполняется только одна выбранная ветка. -->
+  <polygon points="1230,600 1270,640 1230,680 1190,640" class="gateway"/>
+  <path d="M 1216 626 L 1244 654 M 1244 626 L 1216 654" stroke="#8a5a00" stroke-width="3"/>
+  <text x="1230" y="715" class="small" text-anchor="middle">Тип действия?</text>
+
+  <!-- Свернутые подпроцессы отмечены знаком +. -->
+  <rect x="1410" y="340" width="260" height="100" rx="12" class="subprocess"/>
+  <text x="1540" y="373" class="label"><tspan x="1540">Работа с профилями</tspan><tspan x="1540" dy="22">Проверить и выполнить CRUD</tspan><tspan x="1540" dy="20">в PostgreSQL</tspan></text>
+  <rect x="1532" y="421" width="16" height="16" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+  <path d="M 1536 429 H 1544 M 1540 425 V 433" stroke="#2563eb" stroke-width="1.5"/>
+
+  <rect x="1410" y="485" width="260" height="100" rx="12" class="subprocess"/>
+  <text x="1540" y="520" class="label"><tspan x="1540">Поиск и аналитика</tspan><tspan x="1540" dy="23">Фильтр, сортировка, подсчёты</tspan></text>
+  <rect x="1532" y="566" width="16" height="16" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+  <path d="M 1536 574 H 1544 M 1540 570 V 578" stroke="#2563eb" stroke-width="1.5"/>
+
+  <rect x="1410" y="630" width="260" height="100" rx="12" class="subprocess"/>
+  <text x="1540" y="665" class="label"><tspan x="1540">Создать и проверить .cfg</tspan><tspan x="1540" dy="23">Сохранить после проверки</tspan></text>
+  <rect x="1532" y="711" width="16" height="16" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+  <path d="M 1536 719 H 1544 M 1540 715 V 723" stroke="#2563eb" stroke-width="1.5"/>
+
+  <rect x="1410" y="775" width="260" height="100" rx="12" class="subprocess"/>
+  <text x="1540" y="810" class="label"><tspan x="1540">Импорт / экспорт JSON, CSV</tspan><tspan x="1540" dy="23">Проверить файл и показать ошибки</tspan></text>
+  <rect x="1532" y="856" width="16" height="16" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+  <path d="M 1536 864 H 1544 M 1540 860 V 868" stroke="#2563eb" stroke-width="1.5"/>
+
+  <!-- Шлюз объединяет завершившиеся ветки; потом меню показывается снова. -->
+  <polygon points="1760,590 1810,640 1760,690 1710,640" class="gateway"/>
+  <path d="M 1744 624 L 1776 656 M 1776 624 L 1744 656" stroke="#8a5a00" stroke-width="3"/>
+  <text x="1760" y="725" class="small" text-anchor="middle">Действие завершено</text>
+
+  <!-- Конечное событие программы. -->
+  <circle cx="1175" cy="910" r="28" class="end-event"/>
+  <text x="1175" y="955" class="small" text-anchor="middle">Завершение</text>
+
+  <!-- Условия на исходящих потоках шлюза. -->
+  <text x="1300" y="382" class="small">Профили</text>
+  <text x="1300" y="526" class="small">Аналитика</text>
+  <text x="1325" y="674" class="small">CFG</text>
+  <text x="1280" y="815" class="small">JSON / CSV</text>
+  <text x="1180" y="858" class="small">Выход</text>
+
+  <!-- Легенда BPMN. -->
+  <circle cx="75" cy="1185" r="13" class="event"/>
+  <text x="98" y="1190" class="legend">Стартовое событие</text>
+  <circle cx="300" cy="1185" r="13" class="end-event"/>
+  <text x="323" y="1190" class="legend">Конечное событие</text>
+  <rect x="535" y="1171" width="40" height="28" rx="7" class="task"/>
+  <text x="585" y="1190" class="legend">Задача</text>
+  <polygon points="710,1171 724,1185 710,1199 696,1185" class="gateway"/>
+  <path d="M 705 1180 L 715 1190 M 715 1180 L 705 1190" stroke="#8a5a00" stroke-width="1.5"/>
+  <text x="735" y="1190" class="legend">Исключающий шлюз (X)</text>
+  <rect x="955" y="1171" width="48" height="28" rx="7" class="subprocess"/>
+  <rect x="973" y="1190" width="12" height="8" fill="#ffffff" stroke="#2563eb" stroke-width="1"/>
+  <path d="M 976 1194 H 982 M 979 1191 V 1197" stroke="#2563eb" stroke-width="1"/>
+  <text x="1015" y="1190" class="legend">Свернутый подпроцесс (+)</text>
+  <path d="M 1270 1185 H 1330" class="sequence"/>
+  <text x="1345" y="1190" class="legend">Поток управления</text>
 </svg>
