@@ -6,6 +6,7 @@ from .db import (
     DatabaseUnavailable,
     add_extra_command_db,
     create_profile_db,
+    delete_profile_db,
     init_db,
     load_profiles_db,
     update_sensitivity_db,
@@ -145,6 +146,7 @@ def run_cli():
         "12. Фильтр по sensitivity", "13. Сводная статистика (reduce)", "14. Преобразованный список (map)",
         "15. Экспорт профилей в JSON", "16. Экспорт профилей в CSV",
         "17. Импорт профилей из JSON", "18. Импорт профилей из CSV",
+        "19. Удалить профиль",
         "0. Выход",
     )
     while True:
@@ -306,6 +308,31 @@ def run_cli():
             print(f"Добавлено профилей: {added}")
             for error in errors:
                 print(f"  - {error}")
+            continue
+        if choice == "19":
+            if not profiles:
+                print("Профилей пока нет.")
+                continue
+
+            name = input("Имя профиля для удаления: ").strip()
+            if name not in profiles:
+                print("Профиль не найден.")
+                continue
+
+            answer = input(f"Удалить профиль {name}? (д/н): ").strip().lower()
+            if answer not in ("д", "да", "y", "yes"):
+                print("Удаление отменено.")
+                continue
+
+            if delete_profile_db(name):
+                profiles = load_profiles_db()
+                if active == name:
+                    active = None
+                    if profiles:
+                        active = sorted(profiles.keys())[0]
+                print(f"Профиль {name} удалён.")
+            else:
+                print("Профиль не найден.")
             continue
         if choice not in {"3", "4", "5", "6", "7", "8"}:
             print("Неверный пункт.")
