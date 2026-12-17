@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CS2 Config Manager</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="/static/app.js" defer></script>
+</head>
+<body>
+    <main class="page">
+        <header>
+            <p class="eyebrow">CS2 CONFIG MANAGER</p>
+            <h1>Мои профили</h1>
+            <p class="subtitle">Настраивай профиль и скачивай готовый конфиг.</p>
+        </header>
+
+        <section class="card">
+            <h2>Выбрать профиль</h2>
+            <div class="row">
+                <select id="profile-select" aria-label="Профиль"></select>
+                <button id="new-profile" class="secondary">Новый профиль</button>
+            </div>
+        </section>
+
+        <section id="editor" class="card" hidden>
+            <h2 id="profile-title">Настройки</h2>
+            <label for="sensitivity">Sensitivity</label>
+            <input id="sensitivity" type="number" min="0.1" max="10" step="0.1">
+
+            <div class="section-title">
+                <h3>Бинды</h3>
+                <button id="add-bind" class="secondary small">Добавить бинд</button>
+            </div>
+            <div id="binds"></div>
+
+            <label for="extras">Дополнительные команды (каждая с новой строки)</label>
+            <textarea id="extras" rows="5" placeholder="например: cl_showfps 1"></textarea>
+
+            <div class="actions">
+                <button id="save-profile">Сохранить</button>
+                <button id="download-cfg" class="secondary">Скачать .cfg</button>
+                <button id="delete-profile" class="danger">Удалить</button>
+            </div>
+        </section>
+        <p id="message" role="status" aria-live="polite"></p>
+    </main>
+</body>
+</html>

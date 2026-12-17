@@ -1,0 +1,43 @@
+:root {
+    color-scheme: dark;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: #10131a;
+    color: #f2f4f8;
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; }
+.page { width: min(760px, 100%); margin: 0 auto; padding: 36px 20px 60px; }
+header { margin-bottom: 26px; }
+.eyebrow { color: #91a7ff; font-size: 12px; font-weight: 700; letter-spacing: 2px; }
+h1 { margin: 8px 0; font-size: clamp(30px, 7vw, 44px); }
+.subtitle { color: #aab2c3; }
+.card { background: #1b202b; border: 1px solid #303847; border-radius: 14px; padding: 22px; margin: 16px 0; }
+h2 { margin: 0 0 16px; font-size: 20px; }
+h3 { margin: 0; font-size: 17px; }
+.row, .section-title, .actions { display: flex; gap: 10px; align-items: center; }
+.section-title { justify-content: space-between; margin: 24px 0 12px; }
+label { display: block; margin: 18px 0 7px; color: #c5ccda; font-size: 14px; }
+input, select, textarea {
+    width: 100%; min-width: 0; padding: 11px 12px; border: 1px solid #414b5d;
+    border-radius: 8px; background: #111620; color: #fff; font: inherit;
+}
+button { border: 0; border-radius: 8px; background: #7188ff; color: #10131a; padding: 11px 16px; font: inherit; font-weight: 700; cursor: pointer; }
+button:hover { filter: brightness(1.1); }
+.secondary { background: #343e50; color: #f2f4f8; }
+.danger { background: #773b49; color: white; }
+.small { padding: 8px 11px; font-size: 14px; }
+.bind-row { display: grid; grid-template-columns: 150px 1fr auto; gap: 8px; margin: 8px 0; }
+.remove-bind { padding: 8px 11px; background: #343e50; color: white; }
+.actions { flex-wrap: wrap; margin-top: 22px; }
+#message { min-height: 24px; color: #a9f0bd; }
+#message.error { color: #ff9ba6; }
+[hidden] { display: none !important; }
+@media (max-width: 560px) {
+    .page { padding: 24px 14px 40px; }
+    .card { padding: 17px; }
+    .row { align-items: stretch; flex-direction: column; }
+    .bind-row { grid-template-columns: 1fr auto; }
+    .bind-row input:nth-child(2) { grid-column: 1 / -1; grid-row: 2; }
+    .bind-row .remove-bind { grid-column: 2; grid-row: 1; }
+    .actions button { flex: 1 1 40%; }
+}

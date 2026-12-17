@@ -1,4 +1,4 @@
-from flask import Flask, jsonify, request
+from flask import Flask, Response, jsonify, render_template, request
 
 from .db import (
     DatabaseUnavailable,
@@ -9,8 +9,14 @@ from .db import (
     update_profile_db,
 )
 from .io_profiles import check_profile
+from .main import build_cfg, validate_cfg_text
 
 app = Flask(__name__)
+
+
+@app.route("/")
+def home():
+    return render_template("index.html")
 
 
 @app.errorhandler(DatabaseUnavailable)
@@ -114,3 +120,21 @@ def delete_profile(name):
         return jsonify({"error": "Профиль не найден."}), 404
 
     return jsonify({"message": "Профиль удалён."}), 200
+
+
+@app.route("/api/profiles/<name>/cfg", methods=["GET"])
+def download_cfg(name):
+    profile = get_profile_db(name)
+    if profile is None:
+        return jsonify({"error": "Профиль не найден."}), 404
+
+    cfg_text = build_cfg(name, profile)
+    errors = validate_cfg_text(cfg_text)
+    if errors:
+        return jsonify({"error": "Конфиг содержит ошибки.", "details": errors}), 400
+
+    return Response(
+        cfg_text,
+        mimetype="text/plain",
+        headers={"Content-Disposition": f'attachment; filename="{name}.cfg"'},
+    )
