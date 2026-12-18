@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="1260" viewBox="0 0 2000 1260" role="img" aria-labelledby="title description">
-  <title id="title">BPMN: работа с CS2 Config Manager</title>
-  <desc id="description">Процесс запуска приложения, выбора действия, работы с профилями, аналитикой, CFG и JSON/CSV, а также возврата в меню или завершения программы.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1860" viewBox="0 0 1400 1860" role="img" aria-labelledby="title description">
+  <title id="title">BPMN: календарный план CS2 Config Manager</title>
+  <desc id="description">Восемь последовательных этапов проекта: консольный генератор CFG, профили и поиск, обработка данных, JSON и CSV, PostgreSQL, REST API, веб-интерфейс, финальная проверка и защита.</desc>
   <defs>
-    <marker id="sequence-arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
       <path d="M 0 0 L 12 6 L 0 12 z" fill="#334155"/>
     </marker>
   </defs>
@@ -11,126 +11,112 @@
     .title { font-size: 30px; font-weight: bold; }
     .pool-title { font-size: 18px; font-weight: bold; }
     .lane-name { font-size: 18px; font-weight: bold; }
-    .label { font-size: 17px; text-anchor: middle; }
-    .small { font-size: 14px; fill: #475569; }
-    .pool { fill: #ffffff; stroke: #334155; stroke-width: 2; }
-    .lane-user { fill: #f8fafc; stroke: #94a3b8; stroke-width: 1.5; }
-    .lane-app { fill: #f1f5f9; stroke: #94a3b8; stroke-width: 1.5; }
-    .lane-header { fill: #e2e8f0; stroke: #94a3b8; stroke-width: 1.5; }
-    .task { fill: #ffffff; stroke: #2563eb; stroke-width: 2; }
-    .subprocess { fill: #ffffff; stroke: #2563eb; stroke-width: 2; }
-    .event { fill: #ffffff; stroke: #16834a; stroke-width: 3; }
-    .end-event { fill: #ffffff; stroke: #16834a; stroke-width: 5; }
-    .gateway { fill: #fff7d6; stroke: #b77900; stroke-width: 2; }
-    .sequence { fill: none; stroke: #334155; stroke-width: 2; marker-end: url(#sequence-arrow); }
+    .stage { font-size: 18px; font-weight: bold; }
+    .label { font-size: 17px; }
+    .date { font-size: 15px; fill: #475569; }
     .legend { font-size: 15px; fill: #334155; }
+    .pool { fill: #fff; stroke: #334155; stroke-width: 2; }
+    .lane { fill: #f8fafc; stroke: #94a3b8; stroke-width: 1.5; }
+    .header { fill: #e2e8f0; stroke: #94a3b8; stroke-width: 1.5; }
+    .task { fill: #fff; stroke: #2563eb; stroke-width: 2; }
+    .event { fill: #fff; stroke: #16834a; stroke-width: 3; }
+    .end-event { fill: #fff; stroke: #16834a; stroke-width: 5; }
+    .sequence { fill: none; stroke: #334155; stroke-width: 2; marker-end: url(#arrow); }
   </style>
 
-  <rect width="2000" height="1260" fill="#ffffff"/>
-  <text x="1000" y="48" class="title" text-anchor="middle">BPMN · Работа с CS2 Config Manager</text>
+  <rect width="1400" height="1860" fill="#fff"/>
+  <text x="700" y="48" class="title" text-anchor="middle">BPMN · План CS2 Config Manager от начала до защиты</text>
+  <text x="700" y="78" class="date" text-anchor="middle">Восемь этапов проекта, от консольного прототипа до готового веб-приложения</text>
 
-  <!-- Один пул — один процесс; дорожки показывают, кто выполняет работу. -->
-  <rect x="40" y="80" width="1920" height="1040" class="pool"/>
-  <rect x="40" y="80" width="1920" height="190" class="lane-user"/>
-  <rect x="40" y="270" width="1920" height="850" class="lane-app"/>
-  <rect x="40" y="80" width="190" height="190" class="lane-header"/>
-  <rect x="40" y="270" width="190" height="850" class="lane-header"/>
-  <text x="135" y="178" class="lane-name" text-anchor="middle">Пользователь</text>
-  <text x="135" y="690" class="lane-name" text-anchor="middle">Приложение</text>
-  <text x="250" y="108" class="pool-title">Процесс работы с профилями и конфигурациями</text>
+  <!-- Один пул с дорожкой разработчика: задачи идут по календарному плану. -->
+  <rect x="40" y="100" width="1320" height="1620" class="pool"/>
+  <rect x="40" y="100" width="1320" height="1620" class="lane"/>
+  <rect x="40" y="100" width="170" height="1620" class="header"/>
+  <text x="125" y="910" class="lane-name" text-anchor="middle" transform="rotate(-90 125 910)">Разработчик проекта</text>
+  <text x="240" y="132" class="pool-title">Порядок выполнения и результат каждого этапа</text>
 
-  <!-- Потоки процесса рисуются до задач, чтобы стрелки не закрывали подписи. -->
-  <path d="M 299 640 H 330" class="sequence"/>
-  <path d="M 570 640 H 640" class="sequence"/>
-  <path d="M 830 640 H 850 V 240 H 1015 V 200" class="sequence"/>
-  <path d="M 1130 160 H 1160 V 640 H 1190" class="sequence"/>
+  <!-- Последовательные потоки от старта через восемь задач к защите. -->
+  <path d="M 790 169 V 190" class="sequence"/>
+  <path d="M 790 320 V 350" class="sequence"/>
+  <path d="M 790 505 V 535" class="sequence"/>
+  <path d="M 790 690 V 720" class="sequence"/>
+  <path d="M 790 875 V 905" class="sequence"/>
+  <path d="M 790 1060 V 1090" class="sequence"/>
+  <path d="M 790 1245 V 1275" class="sequence"/>
+  <path d="M 790 1430 V 1460" class="sequence"/>
+  <path d="M 790 1615 V 1665" class="sequence"/>
 
-  <!-- Выбор действия: каждый выход шлюза ведёт в свой подпроцесс. -->
-  <path d="M 1230 600 V 390 H 1410" class="sequence"/>
-  <path d="M 1270 640 H 1340 V 535 H 1410" class="sequence"/>
-  <path d="M 1250 660 H 1350 V 680 H 1410" class="sequence"/>
-  <path d="M 1230 680 V 825 H 1410" class="sequence"/>
-  <path d="M 1210 660 H 1175 V 882" class="sequence"/>
+  <!-- Начало проекта. -->
+  <circle cx="790" cy="145" r="24" class="event"/>
+  <text x="830" y="151" class="date">Начало</text>
 
-  <!-- Завершённые действия объединяются и возвращают пользователя к меню. -->
-  <path d="M 1670 390 H 1715 V 590 H 1760" class="sequence"/>
-  <path d="M 1670 535 H 1700 V 640 H 1710" class="sequence"/>
-  <path d="M 1670 680 H 1705 V 670 H 1735" class="sequence"/>
-  <path d="M 1670 825 H 1690 V 690 H 1760" class="sequence"/>
-  <path d="M 1810 640 H 1870 V 970 H 735 V 680" class="sequence"/>
+  <!-- Этап 1. -->
+  <rect x="440" y="190" width="700" height="130" rx="12" class="task"/>
+  <text x="475" y="222" class="stage">Этап 1 · Консольный прототип</text>
+  <text x="475" y="252" class="label">Генератор и проверка команд .cfg для CS2</text>
+  <text x="475" y="280" class="label">Условия и циклы</text>
+  <text x="475" y="305" class="date">24.11–28.11</text>
 
-  <!-- Старт, обычные задачи и действие пользователя. -->
-  <circle cx="275" cy="640" r="24" class="event"/>
-  <text x="275" y="690" class="small" text-anchor="middle">Старт</text>
+  <!-- Этап 2. -->
+  <rect x="440" y="375" width="700" height="130" rx="12" class="task"/>
+  <text x="475" y="407" class="stage">Этап 2 · Профили и команды</text>
+  <text x="475" y="437" class="label">Хранение профилей, биндов и команд</text>
+  <text x="475" y="465" class="label">Поиск и сортировка данных</text>
+  <text x="475" y="490" class="date">29.11–05.12</text>
 
-  <rect x="330" y="600" width="240" height="80" rx="12" class="task"/>
-  <text x="450" y="632" class="label"><tspan x="450">Подключиться к БД</tspan><tspan x="450" dy="23">и загрузить профили</tspan></text>
+  <!-- Этап 3. -->
+  <rect x="440" y="560" width="700" height="130" rx="12" class="task"/>
+  <text x="475" y="592" class="stage">Этап 3 · Обработка данных</text>
+  <text x="475" y="622" class="label">Фильтрация и сводные результаты</text>
+  <text x="475" y="650" class="label">map(), filter(), reduce() и lambda</text>
+  <text x="475" y="675" class="date">04.12–07.12</text>
 
-  <rect x="640" y="600" width="190" height="80" rx="12" class="task"/>
-  <text x="735" y="646" class="label">Показать меню</text>
+  <!-- Этап 4. -->
+  <rect x="440" y="745" width="700" height="130" rx="12" class="task"/>
+  <text x="475" y="777" class="stage">Этап 4 · JSON и CSV</text>
+  <text x="475" y="807" class="label">Импорт и экспорт профилей</text>
+  <text x="475" y="835" class="label">Проверка структуры и ошибок файлов</text>
+  <text x="475" y="860" class="date">08.12–10.12</text>
 
-  <rect x="900" y="120" width="230" height="80" rx="12" class="task"/>
-  <!-- Значок человека показывает пользовательскую задачу BPMN. -->
-  <circle cx="925" cy="145" r="7" fill="none" stroke="#2563eb" stroke-width="2"/>
-  <path d="M 913 168 Q 925 151 937 168 M 925 152 V 174" fill="none" stroke="#2563eb" stroke-width="2"/>
-  <text x="1025" y="165" class="label">Выбрать действие</text>
+  <!-- Этап 5. -->
+  <rect x="440" y="930" width="700" height="130" rx="12" class="task"/>
+  <text x="475" y="962" class="stage">Этап 5 · PostgreSQL</text>
+  <text x="475" y="992" class="label">Таблицы профилей и поле JSONB</text>
+  <text x="475" y="1020" class="label">Сохранение, загрузка и CRUD-операции</text>
+  <text x="475" y="1045" class="date">11.12–14.12</text>
 
-  <!-- Исключающий шлюз с крестом: выполняется только одна выбранная ветка. -->
-  <polygon points="1230,600 1270,640 1230,680 1190,640" class="gateway"/>
-  <path d="M 1216 626 L 1244 654 M 1244 626 L 1216 654" stroke="#8a5a00" stroke-width="3"/>
-  <text x="1230" y="715" class="small" text-anchor="middle">Тип действия?</text>
+  <!-- Этап 6. -->
+  <rect x="440" y="1115" width="700" height="130" rx="12" class="task"/>
+  <text x="475" y="1147" class="stage">Этап 6 · REST API</text>
+  <text x="475" y="1177" class="label">Получение, создание, изменение и удаление профилей</text>
+  <text x="475" y="1205" class="label">Проверка обмена данными между API и PostgreSQL</text>
+  <text x="475" y="1230" class="date">15.12–16.12</text>
 
-  <!-- Свернутые подпроцессы отмечены знаком +. -->
-  <rect x="1410" y="340" width="260" height="100" rx="12" class="subprocess"/>
-  <text x="1540" y="373" class="label"><tspan x="1540">Работа с профилями</tspan><tspan x="1540" dy="22">Проверить и выполнить CRUD</tspan><tspan x="1540" dy="20">в PostgreSQL</tspan></text>
-  <rect x="1532" y="421" width="16" height="16" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
-  <path d="M 1536 429 H 1544 M 1540 425 V 433" stroke="#2563eb" stroke-width="1.5"/>
+  <!-- Этап 7. -->
+  <rect x="440" y="1300" width="700" height="130" rx="12" class="task"/>
+  <text x="475" y="1332" class="stage">Этап 7 · Веб-интерфейс</text>
+  <text x="475" y="1362" class="label">Адаптация для компьютера и телефона</text>
+  <text x="475" y="1390" class="label">Настройка профиля и скачивание .cfg</text>
+  <text x="475" y="1415" class="date">17.12</text>
 
-  <rect x="1410" y="485" width="260" height="100" rx="12" class="subprocess"/>
-  <text x="1540" y="520" class="label"><tspan x="1540">Поиск и аналитика</tspan><tspan x="1540" dy="23">Фильтр, сортировка, подсчёты</tspan></text>
-  <rect x="1532" y="566" width="16" height="16" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
-  <path d="M 1536 574 H 1544 M 1540 570 V 578" stroke="#2563eb" stroke-width="1.5"/>
+  <!-- Этап 8. -->
+  <rect x="440" y="1485" width="700" height="130" rx="12" class="task"/>
+  <text x="475" y="1517" class="stage">Этап 8 · Проверка и защита</text>
+  <text x="475" y="1547" class="label">Обработка нажатий и финальная проверка приложения</text>
+  <text x="475" y="1575" class="label">Подготовка демонстрации и защита проекта</text>
+  <text x="475" y="1600" class="date">18.12 — финальная проверка · 21.12 — защита</text>
 
-  <rect x="1410" y="630" width="260" height="100" rx="12" class="subprocess"/>
-  <text x="1540" y="665" class="label"><tspan x="1540">Создать и проверить .cfg</tspan><tspan x="1540" dy="23">Сохранить после проверки</tspan></text>
-  <rect x="1532" y="711" width="16" height="16" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
-  <path d="M 1536 719 H 1544 M 1540 715 V 723" stroke="#2563eb" stroke-width="1.5"/>
-
-  <rect x="1410" y="775" width="260" height="100" rx="12" class="subprocess"/>
-  <text x="1540" y="810" class="label"><tspan x="1540">Импорт / экспорт JSON, CSV</tspan><tspan x="1540" dy="23">Проверить файл и показать ошибки</tspan></text>
-  <rect x="1532" y="856" width="16" height="16" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
-  <path d="M 1536 864 H 1544 M 1540 860 V 868" stroke="#2563eb" stroke-width="1.5"/>
-
-  <!-- Шлюз объединяет завершившиеся ветки; потом меню показывается снова. -->
-  <polygon points="1760,590 1810,640 1760,690 1710,640" class="gateway"/>
-  <path d="M 1744 624 L 1776 656 M 1776 624 L 1744 656" stroke="#8a5a00" stroke-width="3"/>
-  <text x="1760" y="725" class="small" text-anchor="middle">Действие завершено</text>
-
-  <!-- Конечное событие программы. -->
-  <circle cx="1175" cy="910" r="28" class="end-event"/>
-  <text x="1175" y="955" class="small" text-anchor="middle">Завершение</text>
-
-  <!-- Условия на исходящих потоках шлюза. -->
-  <text x="1300" y="382" class="small">Профили</text>
-  <text x="1300" y="526" class="small">Аналитика</text>
-  <text x="1325" y="674" class="small">CFG</text>
-  <text x="1280" y="815" class="small">JSON / CSV</text>
-  <text x="1180" y="858" class="small">Выход</text>
+  <!-- Конец календарного плана. -->
+  <circle cx="790" cy="1690" r="25" class="end-event"/>
+  <text x="830" y="1696" class="date">Защита завершена</text>
 
   <!-- Легенда BPMN. -->
-  <circle cx="75" cy="1185" r="13" class="event"/>
-  <text x="98" y="1190" class="legend">Стартовое событие</text>
-  <circle cx="300" cy="1185" r="13" class="end-event"/>
-  <text x="323" y="1190" class="legend">Конечное событие</text>
-  <rect x="535" y="1171" width="40" height="28" rx="7" class="task"/>
-  <text x="585" y="1190" class="legend">Задача</text>
-  <polygon points="710,1171 724,1185 710,1199 696,1185" class="gateway"/>
-  <path d="M 705 1180 L 715 1190 M 715 1180 L 705 1190" stroke="#8a5a00" stroke-width="1.5"/>
-  <text x="735" y="1190" class="legend">Исключающий шлюз (X)</text>
-  <rect x="955" y="1171" width="48" height="28" rx="7" class="subprocess"/>
-  <rect x="973" y="1190" width="12" height="8" fill="#ffffff" stroke="#2563eb" stroke-width="1"/>
-  <path d="M 976 1194 H 982 M 979 1191 V 1197" stroke="#2563eb" stroke-width="1"/>
-  <text x="1015" y="1190" class="legend">Свернутый подпроцесс (+)</text>
-  <path d="M 1270 1185 H 1330" class="sequence"/>
-  <text x="1345" y="1190" class="legend">Поток управления</text>
+  <circle cx="75" cy="1790" r="13" class="event"/>
+  <text x="98" y="1795" class="legend">Начальное событие</text>
+  <circle cx="300" cy="1790" r="13" class="end-event"/>
+  <text x="323" y="1795" class="legend">Конечное событие</text>
+  <rect x="545" y="1776" width="40" height="28" rx="7" class="task"/>
+  <text x="595" y="1795" class="legend">Задача</text>
+  <path d="M 760 1790 H 825" class="sequence"/>
+  <text x="840" y="1795" class="legend">Поток управления</text>
 </svg>

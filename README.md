@@ -83,15 +83,15 @@ uvicorn main:app --reload
 
 ## BPMN диаграмма процесса
 
-Диаграмма показана ниже; исходный векторный файл [cs2-config-process.svg](cs2-config-process.svg).
+Диаграмма показывает все восемь этапов календарного плана: от консольного прототипа и работы с данными до веб-интерфейса, финальной проверки и защиты. Исходный векторный файл — [cs2-config-process.svg](cs2-config-process.svg).
 
-![BPMN: процесс создания и проверки CS2 CFG](cs2-config-process.svg)
+![BPMN: календарный план CS2 Config Manager от этапа 1 до этапа 8](cs2-config-process.svg)
 
 ## Структура проекта
 
 ```text
 practic/
-├── main.py               # Запускает программу
+├── main.py               # Подключает Flask-приложение к Uvicorn
 ├── console.py            # Запускает консольное меню
 ├── api.py                # Запускает REST API
 ├── app/
